@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2027 Vision Board Kit — Grown-up sample</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+:root {
+  --bg: #0A0106;
+  --bg-card: #14040C;
+  --ink: #F7EDE8;
+  --ink-soft: #E8D0D4;
+  --ink-dark: #14040A;
+  --neon: #F12C70;
+  --neon-hot: #FF2E86;
+  --neon-glow: #FF6BA8;
+  --gold: #E8B44A;
+  --gold-deep: #D49A30;
+  --script: #F09A3C;
+  --cream: #F7EEE4;
+  --cream-banner: #F3E6EA;
+  --hair: #C9A056;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #111; }
+body { font-family: 'Montserrat', sans-serif; color: var(--ink); }
+
+.page {
+  width: 8.5in;
+  height: 11in;
+  position: relative;
+  overflow: hidden;
+  background-color: #0A0106;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 18%, rgba(96, 8, 40, 0.55), transparent 68%),
+    radial-gradient(ellipse 70% 45% at 85% 88%, rgba(64, 0, 28, 0.4), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 70%, rgba(50, 0, 22, 0.35), transparent 70%);
+  page-break-after: always;
+}
+
+.content {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  padding: 0.55in 0.5in 0.5in;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer {
+  position: absolute;
+  left: 0.5in;
+  right: 0.5in;
+  bottom: 0.2in;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C9A056;
+  z-index: 7;
+}
+
+/* typography */
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  color: var(--script);
+  line-height: 0.95;
+}
+
+.grad {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.85;
+  color: #FF4A62;
+  background: linear-gradient(90deg, #FF2A7C 0%, #FF3D5C 42%, #FF6A3A 74%, #FF8C32 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h1.caps {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* brush banners */
+.brush-banner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.07in 0.3in 0.09in;
+  max-width: 100%;
+}
+.brush-banner svg.brush {
+  position: absolute;
+  inset: -2% -1%;
+  width: 102%;
+  height: 104%;
+  z-index: 0;
+  pointer-events: none;
+}
+.brush-banner > .label {
+  position: relative;
+  z-index: 1;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.2;
+}
+.brush-banner.cream > .label { color: var(--ink-dark); }
+.brush-banner.wide { padding: 0.12in 0.34in 0.14in; }
+.brush-banner.wide > .label {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 5.6in;
+}
+
+.kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14in;
+}
+.flourish {
+  width: 0.72in;
+  height: 0.14in;
+  flex: 0 0 auto;
+}
+
+/* sparkles */
+.deco {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  line-height: 0;
+}
+.deco svg { display: block; filter: drop-shadow(0 0 4px #FF4E96); }
+
+/* neon cards */
+.neon-card {
+  background: var(--bg-card);
+  border: 2.5px solid var(--neon);
+  border-radius: 18px;
+  box-shadow: 0 0 8px rgba(241, 44, 112, 0.55), 0 0 18px rgba(241, 44, 112, 0.28);
+}
+
+/* badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.36in;
+  height: 0.3in;
+  padding: 0 0.07in;
+  background: var(--neon);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(241, 44, 112, 0.7);
+  flex: 0 0 auto;
+}
+
+/* write-in (light, printable) */
+.write {
+  background: var(--cream);
+  border-radius: 12px;
+  color: var(--ink-dark);
+  position: relative;
+}
+.write .wlabel {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7A2A44;
+}
+
+/* ——— COVER ——— */
+.page.cover .content {
+  padding-top: 1.05in;
+  padding-bottom: 0.7in;
+  align-items: center;
+}
+.page.cover .year {
+  font-size: 208px;
+  margin: 0.22in 0 0.02in;
+  text-align: center;
+  line-height: 0.8;
+}
+.page.cover .script-title {
+  font-size: 58px;
+  text-align: center;
+  margin: 0.02in 0 0.32in;
+  color: var(--script);
+}
+.page.cover .brand {
+  margin-top: auto;
+  text-align: center;
+}
+.page.cover .brand .name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #F3E6EA;
+  line-height: 1.5;
+}
+.page.cover .brand .rule {
+  width: 1.5in;
+  height: 2px;
+  margin: 0.1in auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ——— SIX ROOMS ——— */
+.page.rooms .content { padding-top: 0.48in; padding-bottom: 0.52in; }
+.page.rooms .kicker-wrap { margin: 0 0 0.12in; }
+.page.rooms .headline {
+  display: flex;
+  align-items: baseline;
+  gap: 0.14in;
+  flex-wrap: wrap;
+  margin: 0 0 0.18in;
+}
+.page.rooms .headline .caps {
+  font-size: 46px;
+}
+.page.rooms .headline .caps .grad {
+  font-size: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+.page.rooms .headline .script {
+  font-size: 48px;
+  position: relative;
+  top: 0.02in;
+}
+.page.rooms .word-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0.12in 0.2in 0.14in;
+  min-height: 0.72in;
+  margin: 0 0 0.18in;
+  box-shadow: 0 0 0 2px var(--gold);
+  border-radius: 12px;
+}
+.page.rooms .word-field .wlabel { margin-bottom: 0.02in; }
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 0.13in;
+  flex: 1;
+  min-height: 0;
+}
+.room {
+  display: flex;
+  flex-direction: column;
+  padding: 0.13in 0.14in 0.12in;
+  min-height: 0;
+}
+.room-head {
+  display: flex;
+  align-items: center;
+  gap: 0.08in;
+  margin-bottom: 0.05in;
+}
+.room-title {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #fff;
+  text-transform: uppercase;
+}
+.room-desc {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  margin: 0 0 0.08in 0.02in;
+}
+.room-ph {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  border-radius: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8A5A62;
+}
+
+/* ——— WORD OF THE YEAR ——— */
+.page.word .content { padding-top: 0.48in; padding-bottom: 0.52in; }
+.page.word .kicker-wrap { margin: 0 0 0.1in; }
+.page.word .headline {
+  display: flex;
+  align-items: baseline;
+  gap: 0.12in;
+  flex-wrap: wrap;
+  margin: 0 0 0.12in;
+}
+.page.word .headline .caps { font-size: 48px; }
+.page.word .headline .script { font-size: 56px; position: relative; top: 0.04in; }
+.page.word .lede {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 6.8in;
+  margin: 0 0 0.18in;
+}
+.page.word .write-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.12in 0.2in 0.14in;
+  min-height: 0.82in;
+  margin: 0 0 0.16in;
+  box-shadow: 0 0 0 2.5px var(--neon), 0 0 12px rgba(241, 44, 112, 0.35);
+  border-radius: 14px;
+  text-align: center;
+}
+.page.word .write-in .wlabel { text-align: center; }
+
+.chip-head { margin: 0 0 0.1in; }
+.chips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.08in;
+  margin: 0 0 0.18in;
+}
+.chip {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.07in 0.04in;
+  color: #fff;
+  background: #1A0610;
+  border: 1.75px solid var(--neon);
+  border-radius: 10px;
+  box-shadow: 0 0 6px rgba(241, 44, 112, 0.35);
+}
+.chip.gold {
+  border-color: var(--gold);
+  box-shadow: 0 0 6px rgba(232, 180, 74, 0.3);
+  color: #F7EEE4;
+}
+
+.prompts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.12in;
+  margin: 0 0 0.14in;
+  flex: 1.15;
+  min-height: 0;
+}
+.prompt {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 0.12in 0.14in 0.14in;
+  min-height: 1.35in;
+  height: 100%;
+  box-shadow: 0 0 0 1.5px var(--gold);
+}
+.prompt .q {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 11.5px;
+  color: var(--ink-dark);
+  line-height: 1.35;
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.1in;
+  flex: 1;
+  min-height: 0;
+}
+.look {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 0.12in 0.12in 0.14in;
+  min-height: 1.35in;
+  height: 100%;
+  box-shadow: 0 0 0 2px var(--neon);
+}
+.look .q {
+  font-family: 'Great Vibes', cursive;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #3A1020;
+}
+</style>
+</head>
+<body>
+
+<section class="page cover" data-document-role="page" data-label="Cover">
+  <div class="deco" style="top:0.42in;left:0.55in;"><svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:0.7in;right:0.62in;"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF8AA8" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:2.05in;left:0.48in;"><svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FFB058" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:2.35in;right:0.7in;"><svg width="12" height="12" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:3.55in;right:0.48in;"><svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:3.85in;left:0.72in;"><svg width="11" height="11" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF8AA8" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:7.6in;left:1.1in;"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:8.15in;right:0.85in;"><svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FFB058" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:9.2in;left:0.58in;"><svg width="10" height="10" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+  <div class="content">
+    
+    <div class="kicker-row">
+      <svg class="flourish" viewBox="0 0 90 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#E8B44A" d="M4 10C2 4 10 3 22 5L80 4C88 4 90 8 88 11C86 15 78 14 68 14L22 16C8 17 2 14 4 10Z"/>
+</svg>
+      <div class="brush-banner gold">
+        <svg class="brush" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#E8B44A" d="M22 44C12 16 40 8 78 13L722 8C776 6 796 20 790 42C784 68 748 64 700 66L78 72C30 76 8 66 22 44Z"/>
+</svg>
+        <div class="label">A Gentle Planning Kit</div>
+      </div>
+      <svg class="flourish" viewBox="0 0 90 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#E8B44A" d="M4 10C2 4 10 3 22 5L80 4C88 4 90 8 88 11C86 15 78 14 68 14L22 16C8 17 2 14 4 10Z"/>
+</svg>
+    </div>
+    <div class="year grad">2027</div>
+    <div class="script script-title">Vision Board Kit</div>
+    <div class="brush-banner cream wide">
+      <svg class="brush" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#F3E6EA" d="M24 62C10 22 48 12 90 18L710 10C770 8 796 28 788 60C780 98 736 102 690 104L90 112C36 116 8 96 24 62Z"/>
+</svg>
+      <div class="label">Boards, intentions & monthly reflections for a year built on rest, healing, and what actually matters to you.</div>
+    </div>
+    <div class="brand">
+      <div class="rule"></div>
+      <div class="name">Hidden Light Collective</div>
+      <div class="rule"></div>
+    </div>
+    
+  </div>
+  <div class="footer">2027 VISION BOARD KIT · HIDDEN LIGHT COLLECTIVE</div>
+</section>
+
+<section class="page rooms" data-document-role="page" data-label="Board One · Six Rooms">
+  <div class="deco" style="top:0.32in;right:0.48in;"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:0.55in;left:0.42in;"><svg width="11" height="11" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FFB058" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:3.15in;right:0.36in;"><svg width="12" height="12" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:9.35in;left:0.4in;"><svg width="10" height="10" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:9.5in;right:0.55in;"><svg width="13" height="13" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF8AA8" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+  <div class="content">
+    
+    <div class="kicker-wrap">
+      <div class="brush-banner gold">
+        <svg class="brush" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#E8B44A" d="M22 44C12 16 40 8 78 13L722 8C776 6 796 20 790 42C784 68 748 64 700 66L78 72C30 76 8 66 22 44Z"/>
+</svg>
+        <div class="label">Board One · The Six Rooms</div>
+      </div>
+    </div>
+    <div class="headline">
+      <h1 class="caps">My <span class="grad">2027</span></h1>
+      <div class="script">Vision</div>
+    </div>
+    <div class="write word-field">
+      <div class="wlabel">My word for 2027</div>
+    </div>
+    <div class="rooms-grid">
+      <div class="room neon-card">
+          <div class="room-head">
+            <div class="badge">01</div>
+            <div class="room-title">Mind</div>
+          </div>
+          <div class="room-desc">calm · clear · curious</div>
+          <div class="room-ph">YOUR IMAGE HERE</div>
+        </div>
+<div class="room neon-card">
+          <div class="room-head">
+            <div class="badge">02</div>
+            <div class="room-title">Body</div>
+          </div>
+          <div class="room-desc">rest · movement · nourishment</div>
+          <div class="room-ph">YOUR IMAGE HERE</div>
+        </div>
+<div class="room neon-card">
+          <div class="room-head">
+            <div class="badge">03</div>
+            <div class="room-title">Heart</div>
+          </div>
+          <div class="room-desc">love · friendship · belonging</div>
+          <div class="room-ph">YOUR IMAGE HERE</div>
+        </div>
+<div class="room neon-card">
+          <div class="room-head">
+            <div class="badge">04</div>
+            <div class="room-title">Work</div>
+          </div>
+          <div class="room-desc">purpose · growth · money</div>
+          <div class="room-ph">YOUR IMAGE HERE</div>
+        </div>
+<div class="room neon-card">
+          <div class="room-head">
+            <div class="badge">05</div>
+            <div class="room-title">Home</div>
+          </div>
+          <div class="room-desc">safe · simple · mine</div>
+          <div class="room-ph">YOUR IMAGE HERE</div>
+        </div>
+<div class="room neon-card">
+          <div class="room-head">
+            <div class="badge">06</div>
+            <div class="room-title">Joy</div>
+          </div>
+          <div class="room-desc">play · wonder · light</div>
+          <div class="room-ph">YOUR IMAGE HERE</div>
+        </div>
+    </div>
+    
+  </div>
+  <div class="footer">2027 VISION BOARD KIT · HIDDEN LIGHT COLLECTIVE</div>
+</section>
+
+<section class="page word" data-document-role="page" data-label="Word of the Year">
+  <div class="deco" style="top:0.3in;right:0.48in;"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:0.58in;left:0.4in;"><svg width="11" height="11" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FFB058" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:2.85in;right:0.42in;"><svg width="12" height="12" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:9.4in;left:0.45in;"><svg width="10" height="10" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF4E96" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+<div class="deco" style="top:9.55in;right:0.58in;"><svg width="13" height="13" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#FF8AA8" d="M12 0 L13.35 10.2 L24 12 L13.35 13.8 L12 24 L10.65 13.8 L0 12 L10.65 10.2 Z"/>
+</svg></div>
+  <div class="content">
+    
+    <div class="kicker-wrap">
+      <div class="brush-banner gold">
+        <svg class="brush" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#E8B44A" d="M22 44C12 16 40 8 78 13L722 8C776 6 796 20 790 42C784 68 748 64 700 66L78 72C30 76 8 66 22 44Z"/>
+</svg>
+        <div class="label">Intentions</div>
+      </div>
+    </div>
+    <div class="headline">
+      <h1 class="caps">Word of the</h1>
+      <div class="script">Year</div>
+    </div>
+    <p class="lede">One word to come back to when the year gets loud. It doesn't have to be perfect. It just has to feel like yours.</p>
+    <div class="write write-in">
+      <div class="wlabel">★ my word for 2027 ★</div>
+    </div>
+    <div class="chip-head">
+      <div class="brush-banner gold">
+        <svg class="brush" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#E8B44A" d="M22 44C12 16 40 8 78 13L722 8C776 6 796 20 790 42C784 68 748 64 700 66L78 72C30 76 8 66 22 44Z"/>
+</svg>
+        <div class="label">Need a starting point?</div>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip ">Steady</div>
+<div class="chip gold">Soft</div>
+<div class="chip ">Rooted</div>
+<div class="chip gold">Brave</div>
+<div class="chip ">Enough</div>
+<div class="chip ">Bloom</div>
+<div class="chip gold">Home</div>
+<div class="chip ">Clear</div>
+<div class="chip gold">Open</div>
+<div class="chip ">Gentle</div>
+<div class="chip gold">Return</div>
+<div class="chip ">Light</div>
+<div class="chip ">Ease</div>
+<div class="chip gold">Trust</div>
+<div class="chip ">Room</div>
+    </div>
+    <div class="prompts">
+      <div class="prompt"><div class="q">Why this word, why now?</div></div>
+      <div class="prompt"><div class="q">When I forget it, I'll remind myself by…</div></div>
+    </div>
+    <div class="looks">
+      <div class="look"><div class="q">In my mind, it looks like…</div></div>
+      <div class="look"><div class="q">In my days, it looks like…</div></div>
+      <div class="look"><div class="q">In how I treat myself…</div></div>
+    </div>
+    
+  </div>
+  <div class="footer">2027 VISION BOARD KIT · HIDDEN LIGHT COLLECTIVE</div>
+</section>
+</body>
+</html>
